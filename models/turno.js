@@ -20,6 +20,10 @@ const turnoSchema = new mongoose.Schema({
     ref: "Especialista",
     required: true
   },
+  reporte: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Reporte"
+  },
   observaciones: {
     type: String,
     trim: true

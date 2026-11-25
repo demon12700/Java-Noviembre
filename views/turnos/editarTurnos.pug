@@ -23,5 +23,20 @@ block content
             each especialista in especialistas
               option(value=especialista._id, selected=(turno.especialista && turno.especialista._id.toString() === especialista._id.toString()))= `${especialista.nombre} - ${especialista.especializacion}`
 
+        .mb-3
+          label.form-label Fecha del Turno
+          input.form-control(type="date", name="fechaTurno", value=turno.fechaTurno ? new Date(turno.fechaTurno).toISOString().split('T')[0] : '', required)
+
+        .mb-3
+          label.form-label Observaciones
+          input.form-control(type="text", name="observaciones", value=turno.observaciones)
+
+        .mb-3
+          label.form-label Reporte Asociado
+          select.form-select(name="reporte")
+            option(value="", selected) Sin reporte
+            each reporte in reportes
+  option(value=reporte._id, selected=(turno.reporte && turno.reporte._id.toString() === reporte._id.toString()))= `${reporte.animal ? reporte.animal.nombre : 'Sin animal'} - Fecha: ${reporte.fecha ? new Date(reporte.fecha).toLocaleDateString() : 'Sin fecha'}`
+
         button.btn.btn-success(type="submit") Actualizar Turno
         a.btn.btn-secondary.ms-2(href="/vistas/turnos") Cancelar

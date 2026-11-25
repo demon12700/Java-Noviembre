@@ -13,6 +13,7 @@ block content
             th Animal
             th Dueño
             th Especialista
+            th Reporte
             th Observaciones
             th.text-center Acciones
         tbody
@@ -22,6 +23,7 @@ block content
               td= turno.animal ? turno.animal.nombre : 'Sin animal'
               td= turno.dueno ? turno.dueno.nombre : 'Sin dueño'
               td= turno.especialista ? turno.especialista.nombre : 'Sin especialista'
+              td= turno.reporte ? `${turno.reporte.animal ? turno.reporte.animal.nombre : 'Sin animal'} (${turno.reporte.fecha ? new Date(turno.reporte.fecha).toLocaleDateString() : 'Sin fecha'})` : 'Sin reporte'
               td= turno.observaciones
               td.text-center
                 form.d-inline(action=`/vistas/turnos/eliminar/${turno._id}`, method="POST", onsubmit="return confirm('¿Estás seguro de eliminar este registro?');")

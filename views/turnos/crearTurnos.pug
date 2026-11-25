@@ -27,6 +27,12 @@ block content
             each especialista in especialistas
               option(value=especialista._id)= `${especialista.nombre} - ${especialista.especializacion}`
         .mb-3
+          label.form-label Reporte Asociado
+          select.form-select(name="reporte")
+            option(value="", selected) Sin reporte
+            each reporte in reportes
+              option(value=reporte._id)= `${reporte.animal ? reporte.animal.nombre : 'Sin animal'} - Fecha: ${reporte.fecha ? new Date(reporte.fecha).toLocaleDateString() : 'Sin fecha'}`
+        .mb-3
           label.form-label Observaciones
           textarea.form-control(name="observaciones", rows="3", placeholder="Notas adicionales...")
         

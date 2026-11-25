@@ -44,7 +44,14 @@ export const verEspecialistas = async (req, res) => {
 
 export const verTurnos = async (req, res) => {
   try {
-    const turnos = await Turno.find().populate("animal").populate("dueno").populate("especialista");
+    const turnos = await Turno.find()
+      .populate("animal")
+      .populate("dueno")
+      .populate("especialista")
+      .populate({
+        path: "reporte",
+        populate: { path: "animal" }
+      });
     res.render("turnos/listarTurnos", { turnos });
   } catch (error) {
     res.status(500).send("Error al cargar turnos");
@@ -241,10 +248,13 @@ export const eliminarEspecialistaWeb = async (req, res) => {
 // ==================== TURNOS WEB ====================
 export const renderCrearTurno = async (req, res) => {
   try {
-    const animales = await Animal.find();
-    const duenos = await Dueño.find();
-    const especialistas = await Especialista.find();
-    res.render("turnos/crearTurnos", { animales, duenos, especialistas });
+    const [animales, duenos, especialistas, reportes] = await Promise.all([
+      Animal.find(),
+      Dueño.find(),
+      Especialista.find(),
+      Reporte.find().populate("animal")
+    ]);
+    res.render("turnos/crearTurnos", { animales, duenos, especialistas, reportes });
   } catch (error) {
     res.status(500).send("Error al cargar formulario de turno");
   }
@@ -265,6 +275,7 @@ export const renderEditarTurno = async (req, res) => {
     const animales = await Animal.find();
     const duenos = await Dueño.find();
     const especialistas = await Especialista.find();
+    const reportes = await Reporte.find();
     if (!turno) return res.status(404).send("Turno no encontrado");
     res.render("turnos/editarTurnos", { turno, animales, duenos, especialistas });
   } catch (error) {
