@@ -6,7 +6,7 @@ export const obtenerAnimales = async (req, res) => {
     const animales = await Animal.find().populate("dueño");
     res.json(animales);
   } catch (error) {
-    res.status(500).json({ error: "Error al obtener los animales, " } + error.message) ;
+    res.status(500).json({ error: "Error al obtener los animales", detalle: error.message });
   }
 };
 

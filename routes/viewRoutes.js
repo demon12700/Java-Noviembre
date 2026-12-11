@@ -42,7 +42,7 @@ import {
 const router = express.Router();
 
 // --- RUTAS DE LISTADOS ---
-router.get("/vistas", verMenu);
+router.get("/", verMenu);
 router.get("/duenos", verDueños);
 router.get("/animales", verAnimales);
 router.get("/reportes", verReportes);

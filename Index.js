@@ -33,9 +33,6 @@ app.set("views", "./views");
 app.get("/", (req, res) => {
   res.send("Servidor de Veterinaria funcionando correctamente 🐾");
 });
-app.get("/vistas", (req, res) => {
-  res.render("main/main");
-});
 
 // 2. Definir las rutas principales de la API
 app.use("/dueños", dueñoRoutes);
